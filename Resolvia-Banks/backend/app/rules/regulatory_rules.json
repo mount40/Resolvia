@@ -1,0 +1,111 @@
+{
+  "version": "2026.09.1",
+  "jurisdiction": "BG",
+  "disclaimer": "These deadlines and escalation bodies are illustrative. Confirm them against the bank's own SLA and obtain legal review before any real customer-facing use.",
+  "case_id_format": "BG-BNK-{year}-{seq:04d}",
+  "urgency_thresholds": { "critical_days": 1, "warning_days": 4 },
+  "categories": [
+    {
+      "key": "unauthorized_transaction",
+      "label_en": "Unauthorized/disputed transaction",
+      "label_bg": "Неразрешена/оспорена трансакция",
+      "family": "payment",
+      "default_severity": "high"
+    },
+    {
+      "key": "payment_delay",
+      "label_en": "Payment delay or failure",
+      "label_bg": "Забавено или неуспешно плащане",
+      "family": "payment",
+      "default_severity": "medium"
+    },
+    {
+      "key": "fee_dispute",
+      "label_en": "Fee dispute",
+      "label_bg": "Оспорване на такса",
+      "family": "general",
+      "default_severity": "low"
+    },
+    {
+      "key": "mis_selling",
+      "label_en": "Mis-selling/loan terms",
+      "label_bg": "Некоректна продажба / условия по кредит",
+      "family": "general",
+      "default_severity": "medium"
+    },
+    {
+      "key": "data_protection",
+      "label_en": "Data protection request",
+      "label_bg": "Искане по защита на личните данни",
+      "family": "data_protection",
+      "default_severity": "high"
+    },
+    {
+      "key": "fraud_security",
+      "label_en": "Fraud/security concern",
+      "label_bg": "Измама / сигурност",
+      "family": "payment",
+      "default_severity": "high"
+    },
+    {
+      "key": "other",
+      "label_en": "Other",
+      "label_bg": "Друго",
+      "family": "general",
+      "default_severity": "low"
+    }
+  ],
+  "deadline_rules": [
+    {
+      "family": "data_protection",
+      "deadline_days": 30,
+      "day_basis": "calendar",
+      "escalation_body": "Internal — Data Protection Officer only",
+      "escalation_body_bg": "Вътрешно — само до Длъжностното лице по защита на данните",
+      "customer_escalatable": false,
+      "applicable_law_en": "Regulation (EU) 2016/679 (GDPR), Art. 12(3) — one month to respond to a data subject request.",
+      "applicable_law_bg": "Регламент (ЕС) 2016/679 (ОРЗД), чл. 12, ал. 3 — един месец за отговор по искане на субект на данни.",
+      "secondary_note_en": null,
+      "secondary_note_bg": null
+    },
+    {
+      "family": "payment",
+      "deadline_days": 14,
+      "day_basis": "calendar",
+      "escalation_body": "CCPD — Conciliation Commission for Payment Disputes",
+      "escalation_body_bg": "Помирителна комисия за платежни спорове (ПКПС)",
+      "customer_escalatable": true,
+      "applicable_law_en": "Payment Services and Payment Systems Act (BG) — 15 business days standard; internal SLA of 14 days applies. PSD2 Art. 101 outer ceiling of 35 business days for exceptional cases.",
+      "applicable_law_bg": "ЗПУПС — стандартен срок; вътрешен SLA от 14 дни. Външен таван по чл. 101 от PSD2 — 35 работни дни при изключителни случаи.",
+      "secondary_ceiling_days": 35,
+      "secondary_ceiling_basis": "business",
+      "secondary_note_en": "PSD2 outer ceiling: {date} ({days} business days). Use only where a substantiated reply is impossible within the standard period.",
+      "secondary_note_bg": "Външен таван по PSD2: {date} ({days} работни дни). Използва се само когато обоснован отговор е невъзможен в стандартния срок."
+    },
+    {
+      "family": "general",
+      "deadline_days": 30,
+      "day_basis": "calendar",
+      "escalation_body": "KZP — Commission for Consumer Protection",
+      "escalation_body_bg": "Комисия за защита на потребителите (КЗП)",
+      "customer_escalatable": true,
+      "applicable_law_en": "Consumer Protection Act (BG). Confirm the bank's internal SLA for general complaints — 30 days is illustrative.",
+      "applicable_law_bg": "Закон за защита на потребителите. Потвърдете вътрешния SLA на банката за общи жалби — 30 дни е примерна стойност.",
+      "secondary_note_en": null,
+      "secondary_note_bg": null
+    }
+  ],
+  "forced_human_review": {
+    "flags": ["data_protection", "fraud_suspected"],
+    "reason_en": "Regulatory flag requires a named human owner before any customer contact.",
+    "reason_bg": "Регулаторният индикатор изисква определен човек-отговорник преди контакт с клиента."
+  },
+  "business_day_holidays_bg": [
+    "2026-01-01", "2026-03-03", "2026-04-10", "2026-04-11", "2026-04-12",
+    "2026-04-13", "2026-05-01", "2026-05-06", "2026-05-24", "2026-09-06",
+    "2026-09-22", "2026-12-24", "2026-12-25", "2026-12-26",
+    "2027-01-01", "2027-03-03", "2027-04-30", "2027-05-01", "2027-05-02",
+    "2027-05-03", "2027-05-06", "2027-05-24", "2027-09-06", "2027-09-22",
+    "2027-12-24", "2027-12-25", "2027-12-26"
+  ]
+}

@@ -1,0 +1,2 @@
+# Each edition carries its own .gitattributes; this covers files at the root.
+* text=auto eol=lf

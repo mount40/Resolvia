@@ -1,0 +1,14 @@
+# Resolvia backend runtime dependencies.
+# Install into a virtualenv:  pip install -r backend/requirements.txt
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlalchemy==2.0.36
+pydantic==2.10.4
+# The drafting engine. Only reached when an API key is configured.
+anthropic==1.8.0
+# Client for OpenAI-compatible servers: Ollama, vLLM, llama.cpp, LM Studio.
+# Only reached when RESOLVIA_ANALYZER=openai_compatible.
+openai==3.28.0
+pydantic-settings==2.7.0
+email-validator==2.2.0
+python-multipart==0.0.20

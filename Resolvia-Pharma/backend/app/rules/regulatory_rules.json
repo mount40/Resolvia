@@ -1,0 +1,133 @@
+{
+  "version": "2026.10.1-pharma",
+  "jurisdiction": "BG",
+  "disclaimer": "These deadlines and escalation bodies are illustrative. Confirm them against the manufacturer's own complaint-handling and pharmacovigilance SOPs and obtain legal and regulatory review before any real use.",
+  "case_id_format": "BG-SPH-{year}-{seq:04d}",
+  "urgency_thresholds": { "critical_days": 1, "warning_days": 4 },
+  "categories": [
+    {
+      "key": "adverse_reaction",
+      "label_en": "Suspected adverse drug reaction",
+      "label_bg": "Съмнение за нежелана лекарствена реакция",
+      "family": "pharmacovigilance",
+      "default_severity": "high"
+    },
+    {
+      "key": "product_quality",
+      "label_en": "Product quality defect",
+      "label_bg": "Дефект в качеството на продукта",
+      "family": "quality",
+      "default_severity": "medium"
+    },
+    {
+      "key": "packaging_labelling",
+      "label_en": "Packaging or labelling issue",
+      "label_bg": "Опаковка, етикет или листовка",
+      "family": "quality",
+      "default_severity": "low"
+    },
+    {
+      "key": "falsified_product",
+      "label_en": "Suspected falsified medicine",
+      "label_bg": "Съмнение за фалшифициран лекарствен продукт",
+      "family": "quality",
+      "default_severity": "high"
+    },
+    {
+      "key": "availability_supply",
+      "label_en": "Availability or supply shortage",
+      "label_bg": "Наличност и прекъсване на доставките",
+      "family": "general",
+      "default_severity": "medium"
+    },
+    {
+      "key": "order_delivery",
+      "label_en": "Order, delivery or invoicing",
+      "label_bg": "Поръчка, доставка или фактуриране",
+      "family": "general",
+      "default_severity": "low"
+    },
+    {
+      "key": "data_protection",
+      "label_en": "Data protection request",
+      "label_bg": "Искане по защита на личните данни",
+      "family": "data_protection",
+      "default_severity": "high"
+    },
+    {
+      "key": "other",
+      "label_en": "Other",
+      "label_bg": "Друго",
+      "family": "general",
+      "default_severity": "low"
+    }
+  ],
+  "deadline_rules": [
+    {
+      "family": "data_protection",
+      "deadline_days": 30,
+      "day_basis": "calendar",
+      "escalation_body": "Internal — Data Protection Officer only",
+      "escalation_body_bg": "Вътрешно — само до Длъжностното лице по защита на данните",
+      "customer_escalatable": false,
+      "applicable_law_en": "Regulation (EU) 2016/679 (GDPR), Art. 12(3) — one month to respond to a data subject request.",
+      "applicable_law_bg": "Регламент (ЕС) 2016/679 (ОРЗД), чл. 12, ал. 3 — един месец за отговор по искане на субект на данни.",
+      "secondary_note_en": null,
+      "secondary_note_bg": null
+    },
+    {
+      "family": "pharmacovigilance",
+      "deadline_days": 1,
+      "day_basis": "calendar",
+      "escalation_body": "BDA — Bulgarian Drug Agency",
+      "escalation_body_bg": "Изпълнителна агенция по лекарствата (ИАЛ)",
+      "customer_escalatable": true,
+      "applicable_law_en": "Medicinal Products in Human Medicine Act (BG), Directive 2001/83/EC and GVP Module VI. The day-0 clock starts when any employee first receives the information; the internal SLA hands it to Pharmacovigilance within 1 calendar day.",
+      "applicable_law_bg": "ЗЛПХМ, Директива 2001/83/ЕО и GVP Модул VI. Ден 0 започва при първото получаване на информацията от служител; вътрешният SLA изисква предаване към Фармакологична бдителност до 1 календарен ден.",
+      "secondary_ceiling_days": 15,
+      "secondary_ceiling_basis": "calendar",
+      "secondary_note_en": "Regulatory reporting ceiling for a serious case: {date} ({days} calendar days from day 0). Non-serious cases: 90 days. Pharmacovigilance decides seriousness, not the complaints team.",
+      "secondary_note_bg": "Краен срок за докладване на сериозен случай: {date} ({days} календарни дни от ден 0). Несериозни случаи: 90 дни. Сериозността се преценява от Фармакологична бдителност, не от отдел „Рекламации“."
+    },
+    {
+      "family": "quality",
+      "deadline_days": 30,
+      "day_basis": "calendar",
+      "escalation_body": "BDA — Bulgarian Drug Agency",
+      "escalation_body_bg": "Изпълнителна агенция по лекарствата (ИАЛ)",
+      "customer_escalatable": true,
+      "applicable_law_en": "EU GMP (EudraLex Vol. 4, Ch. 8 — complaints, quality defects and recalls) and the Medicinal Products in Human Medicine Act (BG). A potentially critical defect goes to the Qualified Person the same day. 30 days to a written outcome is illustrative.",
+      "applicable_law_bg": "Добра производствена практика на ЕС (EudraLex т. 4, гл. 8 — рекламации, дефекти в качеството и изтегляне) и ЗЛПХМ. Потенциално критичен дефект се докладва на Квалифицираното лице в същия ден. 30 дни до писмен резултат е примерна стойност.",
+      "secondary_note_en": null,
+      "secondary_note_bg": null
+    },
+    {
+      "family": "general",
+      "deadline_days": 30,
+      "day_basis": "calendar",
+      "escalation_body": "KZP — Commission for Consumer Protection",
+      "escalation_body_bg": "Комисия за защита на потребителите (КЗП)",
+      "customer_escalatable": true,
+      "applicable_law_en": "Consumer Protection Act (BG). Confirm the manufacturer's internal SLA for general complaints — 30 days is illustrative.",
+      "applicable_law_bg": "Закон за защита на потребителите. Потвърдете вътрешния SLA на производителя за общи оплаквания — 30 дни е примерна стойност.",
+      "secondary_note_en": null,
+      "secondary_note_bg": null
+    }
+  ],
+  "category_by_flag": {
+    "adverse_event": "adverse_reaction"
+  },
+  "forced_human_review": {
+    "flags": ["data_protection", "adverse_event", "falsified_suspected"],
+    "reason_en": "A data-protection request, a possible adverse event or a suspected falsified medicine requires a named human owner before any contact with the complainant.",
+    "reason_bg": "Искане за лични данни, възможна нежелана реакция или съмнение за фалшифициран продукт изискват определен човек-отговорник преди контакт с подателя."
+  },
+  "business_day_holidays_bg": [
+    "2026-01-01", "2026-03-03", "2026-04-10", "2026-04-11", "2026-04-12",
+    "2026-04-13", "2026-05-01", "2026-05-06", "2026-05-24", "2026-09-06",
+    "2026-09-22", "2026-12-24", "2026-12-25", "2026-12-26",
+    "2027-01-01", "2027-03-03", "2027-04-30", "2027-05-01", "2027-05-02",
+    "2027-05-03", "2027-05-06", "2027-05-24", "2027-09-06", "2027-09-22",
+    "2027-12-24", "2027-12-25", "2027-12-26"
+  ]
+}

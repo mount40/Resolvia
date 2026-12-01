@@ -1,0 +1,21 @@
+# Normalise line endings. The project is developed on Windows and deployed on
+# macOS, so without this every file flips between CRLF and LF and diffs become
+# unreadable. Text is stored LF in the repository and checked out natively.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF so they run correctly if ever added.
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# Explicitly binary — never diffed or line-ending-converted.
+*.docx  binary
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+
+# Generated; collapse it in diffs and pull requests.
+package-lock.json  linguist-generated=true  -diff

@@ -1,0 +1,32 @@
+# Each edition has its own detailed .gitignore. This one is a safety net for
+# anything at the root or missed below.
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data: databases, outbox/maildrop emails
+**/backend/var/*
+!**/backend/var/.gitkeep
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.eml
+
+# Python / Node
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+**/frontend/dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+._*

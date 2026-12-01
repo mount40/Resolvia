@@ -1,0 +1,74 @@
+# ---------------------------------------------------------------------------
+# Secrets — never commit
+# ---------------------------------------------------------------------------
+# .env holds the Anthropic API key and the SMTP app password.
+# .env.example is the tracked template and stays.
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------------
+# Runtime data
+# ---------------------------------------------------------------------------
+# The SQLite database, the outbox (.eml files containing customer replies) and
+# the maildrop. All machine-local and potentially full of complaint text.
+backend/var/*
+!backend/var/.gitkeep
+
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.eml
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Node / frontend
+# ---------------------------------------------------------------------------
+node_modules/
+# Build output. Regenerated with `npm run build`; committing it would put a
+# minified bundle in every UI diff.
+frontend/dist/
+npm-debug.log*
+yarn-error.log*
+.vite/
+
+# ---------------------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Scratch
+# ---------------------------------------------------------------------------
+*.log
+/scratch/
+/tmp/
+
+# Ad-hoc complaint text used for manual testing. Real complaints contain
+# personal data and must not end up in a shared repository — keep fictional
+# samples in backend/app/seed_data.py instead.
+/примерно_оплакване.txt
+/*_оплакване.txt
+/sample_complaint*.txt
